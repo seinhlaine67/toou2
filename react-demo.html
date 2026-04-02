@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <title>TooU React Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(107, 70, 193, 0.14), transparent 24%),
+        radial-gradient(circle at 88% 10%, rgba(127, 200, 255, 0.16), transparent 18%),
+        linear-gradient(180deg, #fcfbff 0%, #f5f2fd 100%);
+      color: #1d1630;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(calc(100% - 24px), 1120px);
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .hero {
+      border: 1px solid rgba(107, 70, 193, 0.12);
+      border-radius: 28px;
+      padding: 24px 20px;
+      background:
+        radial-gradient(circle at top right, rgba(127, 200, 255, 0.18), transparent 24%),
+        linear-gradient(135deg, rgba(107, 70, 193, 0.98), rgba(78, 53, 150, 0.98));
+      color: #fff;
+      box-shadow: 0 20px 44px rgba(36, 20, 74, 0.12);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 6px 11px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin-top: 14px;
+      font-size: 34px;
+      line-height: 1.04;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      max-width: 680px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .hero-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 15px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-btn.primary {
+      background: #fff;
+      color: #24183d;
+    }
+
+    .hero-btn.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .section {
+      margin-top: 18px;
+      border: 1px solid rgba(107, 70, 193, 0.1);
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 38px rgba(33, 19, 68, 0.05);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+    }
+
+    .section-head p {
+      margin-top: 6px;
+      color: #6f6a7d;
+      line-height: 1.5;
+      font-size: 14px;
+      max-width: 620px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .filter-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 13px;
+      background: #ece5ff;
+      color: #6b46c1;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #6b46c1;
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .card-media {
+      position: relative;
+      padding: 2px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #7fc8ff 0%, #6b46c1 100%);
+    }
+
+    .card-media-inner {
+      overflow: hidden;
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 13px;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .card-media-inner img {
+      transform: scale(1.03);
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      border-radius: 999px;
+      padding: 5px 8px;
+      background: linear-gradient(135deg, rgba(127, 200, 255, 0.96), rgba(107, 70, 193, 0.96));
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .genre {
+      margin-top: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      color: blueviolet;
+    }
+
+    .title {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #1d1630;
+      line-height: 1.35;
+    }
+
+    .meta {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: #6f6a7d;
+    }
+
+    .meta .like {
+      color: blueviolet;
+      font-weight: 700;
+    }
+
+    .code-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #181322;
+      color: #f4f0ff;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        width: min(calc(100% - 32px), 1120px);
+      }
+
+      .hero {
+        padding: 30px 26px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useMemo, useState } = React;
+
+    const demoSeries = [
+      { id: 1, title: "Shadows of Destiny", genre: "Fantasy", type: "Webtoon", views: "120K", likes: "15K", badge: "New", image: "images/image1.png" },
+      { id: 2, title: "Dark Moon", genre: "Mystery", type: "Novel", views: "98K", likes: "12K", badge: "", image: "images/image1.png" },
+      { id: 3, title: "Hero Rise", genre: "Action", type: "Comics", views: "210K", likes: "30K", badge: "New Ep", image: "images/image1.png" },
+      { id: 4, title: "Psychology 101", genre: "Knowledge", type: "Knowledge", views: "105K", likes: "11K", badge: "", image: "images/image1.png" }
+    ];
+
+    function Card({ item }) {
+      return (
+        <a className="card" href="detail.html">
+          <div className="card-media">
+            {item.badge ? <span className="badge">{item.badge}</span> : null}
+            <div className="card-media-inner">
+              <img src={item.image} alt={item.title} />
+            </div>
+          </div>
+          <div className="genre">{item.genre}</div>
+          <div className="title">{item.title}</div>
+          <div className="meta">
+            <span>{item.views}</span>
+            <span className="like">{item.likes}</span>
+          </div>
+        </a>
+      );
+    }
+
+    function App() {
+      const [activeType, setActiveType] = useState("All");
+      const [saved, setSaved] = useState(false);
+
+      const filteredSeries = useMemo(() => {
+        if (activeType === "All") return demoSeries;
+        return demoSeries.filter((item) => item.type === activeType);
+      }, [activeType]);
+
+      return (
+        <main className="page">
+          <section className="hero">
+            <span className="hero-kicker">React Demo</span>
+            <h1>This page is powered by React, not static DOM only.</h1>
+            <p>
+              React lets you store data in state, filter it live, and reuse components like cards without rewriting the same markup over and over.
+            </p>
+            <div className="hero-actions">
+              <button className="hero-btn primary" onClick={() => setSaved((value) => !value)}>
+                {saved ? "Saved In State" : "Click Me"}
+              </button>
+              <button className="hero-btn secondary" onClick={() => setActiveType("All")}>
+                Reset Filters
+              </button>
+            </div>
+          </section>
+
+          <section className="section">
+            <div className="section-head">
+              <div>
+                <h2>What React is doing here</h2>
+                <p>
+                  The cards below are rendered from one shared array. When you click the filter buttons, React updates the screen automatically from component state.
+                </p>
+              </div>
+            </div>
+
+            <div className="filter-row">
+              {["All", "Webtoon", "Novel", "Comics", "Knowledge"].map((type) => (
+                <button
+                  key={type}
+                  className={`filter-btn ${activeType === type ? "active" : ""}`}
+                  onClick={() => setActiveType(type)}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid">
+              {filteredSeries.map((item) => (
+                <Card key={item.id} item={item} />
+              ))}
+            </div>
+
+            <div className="code-box">
+{`Why this is React:
+- activeType is state
+- clicking a button updates state
+- filteredSeries is recalculated from state
+- <Card /> is a reusable component
+- React re-renders the UI automatically`}
+            </div>
+          </section>
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
